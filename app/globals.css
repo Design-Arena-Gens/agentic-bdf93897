@@ -1,0 +1,381 @@
+:root {
+  color-scheme: dark;
+  background-color: #0b0f1e;
+  color: #f5ede2;
+  font-family: var(--font, 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  --rain-color: rgba(160, 200, 255, 0.4);
+  --rain-near: rgba(200, 230, 255, 0.8);
+  --glow: rgba(255, 174, 127, 0.55);
+  --glow-strong: rgba(255, 184, 139, 0.8);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at 20% 10%, rgba(70, 90, 140, 0.35), transparent 55%),
+    radial-gradient(circle at 80% 10%, rgba(40, 60, 120, 0.25), transparent 60%),
+    linear-gradient(180deg, #0b0f1e 0%, #06070d 100%);
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.page {
+  width: min(100%, 1200px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 3vw, 4rem);
+  padding: clamp(1.8rem, 3vw, 3.4rem) clamp(1.4rem, 4vw, 4rem) 4rem;
+}
+
+.scene {
+  position: relative;
+  min-height: clamp(420px, 65vh, 620px);
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(10, 16, 32, 0.9) 0%, rgba(9, 13, 25, 0.95) 60%, rgba(5, 7, 12, 1) 100%);
+  box-shadow: 0 45px 80px -40px rgba(0, 0, 0, 0.8), inset 0 0 80px rgba(15, 30, 67, 0.65);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: clamp(4rem, 6vw, 6.5rem);
+}
+
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 100%, rgba(2, 6, 18, 0.65), transparent 55%),
+    radial-gradient(circle at 48% 55%, rgba(255, 199, 153, 0.3), transparent 55%);
+  pointer-events: none;
+}
+
+.scene__rain {
+  position: absolute;
+  inset: -60%;
+  opacity: 0.65;
+  background-image: linear-gradient(115deg, transparent 0 48%, var(--rain-color) 50%, transparent 52%);
+  background-size: 4px 52px;
+  animation: rainFall 4.5s linear infinite;
+  mix-blend-mode: screen;
+  filter: blur(0.6px);
+}
+
+.scene__rain--near {
+  background-image: linear-gradient(110deg, transparent 0 49%, var(--rain-near) 50%, transparent 52%);
+  background-size: 6px 72px;
+  animation-duration: 2.8s;
+  animation-delay: -1.2s;
+  opacity: 0.9;
+  filter: blur(0.2px);
+}
+
+.scene__mist {
+  position: absolute;
+  inset: 30% -30% -20% -30%;
+  background: radial-gradient(circle, rgba(80, 120, 160, 0.08), transparent 68%);
+  filter: blur(12px);
+}
+
+.scene__glow {
+  position: absolute;
+  width: clamp(320px, 50vw, 520px);
+  height: clamp(220px, 32vw, 340px);
+  bottom: 10%;
+  background: radial-gradient(circle at 50% 65%, var(--glow-strong), transparent 70%);
+  filter: blur(45px);
+  mix-blend-mode: screen;
+  opacity: 0.6;
+}
+
+.cats {
+  position: relative;
+  display: flex;
+  gap: 3.5rem;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  max-width: 600px;
+  z-index: 2;
+}
+
+.cat {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  filter: drop-shadow(0 18px 35px rgba(4, 7, 15, 0.65));
+}
+
+.cat--mother {
+  scale: 1.18;
+}
+
+.cat--kitten {
+  scale: 0.78;
+  transform-origin: bottom center;
+  filter: drop-shadow(0 14px 30px rgba(7, 10, 18, 0.7));
+}
+
+.cat__shadow {
+  position: absolute;
+  width: clamp(180px, 22vw, 230px);
+  height: 60px;
+  bottom: -12px;
+  background: radial-gradient(circle at 50% 50%, rgba(12, 12, 20, 0.9), transparent 70%);
+  mix-blend-mode: multiply;
+  filter: blur(8px);
+  opacity: 0.6;
+}
+
+.cat--kitten .cat__shadow {
+  width: clamp(120px, 16vw, 160px);
+  opacity: 0.45;
+}
+
+.cat__body {
+  position: relative;
+  width: clamp(160px, 20vw, 220px);
+  height: clamp(120px, 16vw, 150px);
+  border-radius: 60% 60% 45% 45%;
+  background: linear-gradient(210deg, rgba(65, 50, 40, 0.92), rgba(30, 20, 15, 0.98));
+  border: 1px solid rgba(255, 210, 170, 0.08);
+  overflow: visible;
+}
+
+.cat--kitten .cat__body {
+  width: clamp(110px, 14vw, 140px);
+  height: clamp(85px, 12vw, 110px);
+  background: linear-gradient(200deg, rgba(110, 85, 70, 0.95), rgba(45, 30, 25, 0.98));
+}
+
+.cat__back {
+  position: absolute;
+  inset: 12% 10% 4% 10%;
+  background: linear-gradient(180deg, rgba(255, 230, 210, 0.25), rgba(60, 35, 25, 0.4));
+  border-radius: 55% 55% 40% 40%;
+  filter: blur(0.8px);
+}
+
+.cat__tail {
+  position: absolute;
+  width: 130px;
+  height: 22px;
+  bottom: 12px;
+  right: -50px;
+  border-radius: 22px;
+  background: linear-gradient(120deg, rgba(255, 220, 190, 0.45), rgba(45, 30, 20, 0.9));
+  transform-origin: left center;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.4);
+}
+
+.cat--kitten .cat__tail {
+  width: 90px;
+  height: 16px;
+  right: -30px;
+  bottom: 10px;
+  background: linear-gradient(120deg, rgba(255, 220, 190, 0.55), rgba(70, 45, 34, 0.92));
+}
+
+.cat__head {
+  position: absolute;
+  top: -70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.cat--kitten .cat__head {
+  top: -58px;
+}
+
+.cat__face {
+  position: relative;
+  width: 110px;
+  height: 92px;
+  background: linear-gradient(200deg, rgba(255, 225, 200, 0.55), rgba(60, 35, 28, 0.92));
+  border-radius: 65% 65% 55% 55%;
+  padding-top: 32px;
+  display: flex;
+  justify-content: center;
+  gap: 1.4rem;
+}
+
+.cat--kitten .cat__face {
+  width: 82px;
+  height: 70px;
+  padding-top: 24px;
+  gap: 1rem;
+}
+
+.cat__ear {
+  position: absolute;
+  top: -30px;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(180deg, rgba(255, 210, 180, 0.5), rgba(50, 30, 25, 0.9));
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.25));
+}
+
+.cat__ear--left {
+  left: -6px;
+}
+
+.cat__ear--right {
+  right: -6px;
+}
+
+.cat--kitten .cat__ear {
+  width: 38px;
+  height: 38px;
+  top: -24px;
+}
+
+.cat__eye {
+  width: 18px;
+  height: 24px;
+  background: radial-gradient(circle at 40% 40%, rgba(255, 240, 200, 0.8), rgba(10, 8, 6, 0.9));
+  border-radius: 50%;
+  box-shadow: inset -3px -3px 8px rgba(0, 0, 0, 0.6);
+}
+
+.cat--kitten .cat__eye {
+  width: 16px;
+  height: 22px;
+}
+
+.cat__nose {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  width: 20px;
+  height: 16px;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 40% 40%;
+  background: linear-gradient(180deg, rgba(255, 170, 150, 0.9), rgba(120, 60, 55, 0.95));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.cat--kitten .cat__nose {
+  width: 16px;
+  height: 12px;
+  bottom: 12px;
+}
+
+.scene__raindrop {
+  position: absolute;
+  top: -40px;
+  width: 3px;
+  height: 110px;
+  left: 52%;
+  background: linear-gradient(180deg, transparent 0%, rgba(220, 240, 255, 0.85) 35%, rgba(100, 140, 180, 0.2) 100%);
+  border-radius: 999px;
+  filter: blur(0.4px);
+  opacity: 0;
+}
+
+.caption {
+  position: absolute;
+  bottom: clamp(1.2rem, 4vw, 2.6rem);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #fff1e4;
+  z-index: 4;
+  padding: 0 1rem;
+}
+
+.caption h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 12px 28px rgba(12, 12, 24, 0.9);
+}
+
+.caption p {
+  margin: 0.75rem auto 0;
+  max-width: 540px;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  line-height: 1.6;
+  color: rgba(255, 236, 215, 0.92);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
+}
+
+.story {
+  display: grid;
+  gap: clamp(1.6rem, 3vw, 3rem);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  color: rgba(245, 235, 225, 0.9);
+}
+
+.story article,
+.story aside {
+  background: linear-gradient(180deg, rgba(18, 22, 35, 0.85), rgba(9, 11, 18, 0.92));
+  border: 1px solid rgba(255, 214, 185, 0.08);
+  border-radius: 22px;
+  padding: clamp(1.6rem, 3vw, 2.4rem);
+  box-shadow: 0 24px 60px -45px rgba(0, 0, 0, 0.85), inset 0 0 40px rgba(255, 180, 130, 0.05);
+  backdrop-filter: blur(6px);
+}
+
+.story h2,
+.story h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  letter-spacing: 0.04em;
+}
+
+.story p {
+  line-height: 1.7;
+  margin-bottom: 1.1rem;
+}
+
+.story ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  list-style: square;
+  line-height: 1.6;
+}
+
+@keyframes rainFall {
+  to {
+    transform: translate3d(-5%, 100%, 0);
+  }
+}
+
+@media (max-width: 768px) {
+  .scene {
+    min-height: 360px;
+  }
+
+  .cats {
+    gap: 2rem;
+  }
+
+  .cat--mother {
+    scale: 1;
+  }
+
+  .cat--kitten {
+    scale: 0.72;
+  }
+
+  .caption h1 {
+    letter-spacing: 0.05em;
+  }
+}
